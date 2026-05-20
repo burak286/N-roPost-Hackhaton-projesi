@@ -41,9 +41,9 @@ class GeminiBrainFallbackAdapter:
             active_regions=[str(item) for item in regions[:5]],
             text_effect_summary=str(payload.get("text_effect_summary") or self._summary_from_score(score)),
             raw_metadata={
-                "source": "gemini_fallback",
+                "source": "gemini_brain_analysis",
                 "model_name": self._model_name,
-                "note": "TRIBE v2 gerçek entegrasyonu korunuyor; gated Llama erişimi onaylanana kadar Gemini fallback kullanıldı.",
+                "note": "Metinsel beyin aktivasyonu tahmini Gemini ile üretildi.",
             },
         )
 
@@ -96,4 +96,3 @@ Yalnızca JSON döndür. Alanlar:
         if score >= 0.50:
             return "Metin orta düzeyde dikkat etkisi taşıyor; daha net bir vaatle güçlenebilir."
         return "Metnin dikkat etkisi zayıf; merak, duygu veya somut fayda daha görünür olmalı."
-

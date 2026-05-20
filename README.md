@@ -42,7 +42,7 @@ TRIBE v2 gerçek entegrasyonu `facebookresearch/tribev2` resmi kodu ve `facebook
 HF_TOKEN=senin_huggingface_tokenin
 ```
 
-Meta Llama erişim onayı beklenirken uygulama bloklanmasın diye geçici bir Gemini fallback katmanı vardır. Bu katman gerçek TRIBE adapterını silmez; önce TRIBE denenir, gated Llama erişimi gibi bir hata alınırsa metinsel beyin aktivasyonu tahmini Gemini ile üretilir. Onay geldiğinde aynı kod otomatik olarak TRIBE sonucunu kullanır.
+Mevcut demo akışında metinsel beyin aktivasyonu tahmini Gemini ile üretilir. TRIBE v2 gerçek adapter kodu projede korunur; istenirse `container.py` içinde tekrar aktif hale getirilebilir.
 
 ## Çalıştırma
 

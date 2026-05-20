@@ -69,8 +69,6 @@ class TribeV2Adapter:
                 config_update={
                     "data.text_feature.device": "cpu",
                     "data.audio_feature.device": "cpu",
-                    "data.video_feature.device": "cpu",
-                    "data.image_feature.device": "cpu",
                 },
             )
         except Exception as exc:

@@ -73,7 +73,7 @@ Skorlar:
 - Dikkat: {scores.attention_score} ({scores.attention_level})
 - Final karar: {scores.final_decision}
 
-TRIBE v2 metin analizi:
+Metin/beyin aktivasyonu analizi:
 - Beyin aktivasyon skoru: {brain.brain_activation_score}
 - Seviye: {brain.activation_level}
 - Tahmini etki alanları: {", ".join(brain.active_regions)}
@@ -102,4 +102,3 @@ Yalnızca JSON döndür. Alanlar:
             return json.loads(cleaned)
         except json.JSONDecodeError as exc:
             raise RuntimeError("Gemini LLM yapılandırılmış JSON döndürmedi.") from exc
-

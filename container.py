@@ -9,8 +9,12 @@ from infrastructure.cache import JsonFileCache
 from infrastructure.gemini_brain_fallback import GeminiBrainFallbackAdapter
 from infrastructure.gemini_llm import GeminiReportAdapter
 from infrastructure.gemini_vision import GeminiVisionAdapter
-from infrastructure.resilient_brain_adapter import ResilientBrainActivationAdapter
-from infrastructure.tribe_adapter import TribeV2Adapter
+from infrastructure.local_fallbacks import (
+    LocalBrainFallbackAdapter,
+    LocalReportFallbackAdapter,
+    LocalVisualFallbackAdapter,
+    QuotaFallbackAdapter,
+)
 
 
 @dataclass(frozen=True)
@@ -23,24 +27,26 @@ class Container:
 def build_container() -> Container:
     settings = load_settings()
     cache = JsonFileCache()
-    visual_analyzer = GeminiVisionAdapter(
-        api_key=settings.gemini_api_key,
-        model_name=settings.gemini_model,
-    )
-    tribe_analyzer = TribeV2Adapter(
-        model_name=settings.tribe_model_name,
-        cache_folder=settings.tribe_cache_folder,
-    )
-    brain_analyzer = ResilientBrainActivationAdapter(
-        primary=tribe_analyzer,
-        fallback=GeminiBrainFallbackAdapter(
+    visual_analyzer = QuotaFallbackAdapter(
+        primary=GeminiVisionAdapter(
             api_key=settings.gemini_api_key,
             model_name=settings.gemini_model,
         ),
+        fallback=LocalVisualFallbackAdapter(),
     )
-    report_generator = GeminiReportAdapter(
-        api_key=settings.gemini_api_key,
-        model_name=settings.gemini_model,
+    brain_analyzer = QuotaFallbackAdapter(
+        primary=GeminiBrainFallbackAdapter(
+            api_key=settings.gemini_api_key,
+            model_name=settings.gemini_model,
+        ),
+        fallback=LocalBrainFallbackAdapter(),
+    )
+    report_generator = QuotaFallbackAdapter(
+        primary=GeminiReportAdapter(
+            api_key=settings.gemini_api_key,
+            model_name=settings.gemini_model,
+        ),
+        fallback=LocalReportFallbackAdapter(),
     )
 
     analyze_post = AnalyzePostUseCase(

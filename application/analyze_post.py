@@ -17,6 +17,7 @@ from domain.scoring import calculate_scores
 SUPPORTED_MIME_TYPES = {"image/jpeg", "image/png"}
 MAX_TEXT_LENGTH = 1000
 MIN_TEXT_LENGTH = 5
+ANALYSIS_PIPELINE_VERSION = "v4-gemini-quota-fallback"
 
 
 class AnalyzePostUseCase:
@@ -114,5 +115,4 @@ class AnalyzePostUseCase:
     def _cache_key(self, request: AnalyzePostRequest) -> str:
         image_hash = hashlib.sha256(request.image_bytes).hexdigest()
         text_hash = hashlib.sha256(request.text.strip().encode("utf-8")).hexdigest()
-        return f"{request.mode.value}:{image_hash}:{text_hash}"
-
+        return f"{ANALYSIS_PIPELINE_VERSION}:{request.mode.value}:{image_hash}:{text_hash}"
